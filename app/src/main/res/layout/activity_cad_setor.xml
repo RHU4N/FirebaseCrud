@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".CadSetor">
+
+    <TextView
+        android:id="@+id/txtTituloSet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:gravity="center"
+        android:text="Cadastro de Setores"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <EditText
+        android:id="@+id/edtNomeSet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Nome do setor"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloSet"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+    <EditText
+        android:id="@+id/edtSiglaSet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Sigla do setor"
+        app:layout_constraintTop_toBottomOf="@id/edtNomeSet"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"/>
+    <EditText
+        android:id="@+id/edtDescSet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Descrição do setor"
+        app:layout_constraintTop_toBottomOf="@id/edtSiglaSet"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"/>
+
+
+
+    <Button
+        android:id="@+id/btnCadastrarSet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Cadastrar"
+        app:layout_constraintTop_toBottomOf="@id/edtDescSet"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+    <Button
+        android:id="@+id/btnAbrirListaSet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Abrir lista"
+        app:layout_constraintTop_toBottomOf="@id/btnCadastrarSet"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnFunc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Ir para cadastro de funcionarios"
+        android:layout_marginTop="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

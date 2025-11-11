@@ -14,6 +14,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Firebase2">
         <activity
+            android:name=".TelaListaSet"
+            android:exported="false" />
+        <activity
+            android:name=".CadSetor"
+            android:exported="false" />
+        <activity
             android:name=".TelaLista"
             android:exported="false" />
         <activity

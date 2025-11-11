@@ -1,6 +1,7 @@
 package com.example.firebase2
 
 import android.os.Bundle
+import android.widget.AbsListView
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ListView
@@ -9,63 +10,61 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.setPadding
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 
 private val db = Firebase.firestore
+
 private val nomes = mutableListOf<String>()
-private  val infosgerais = mutableListOf<String>()
 
+private val infogerais = mutableListOf<String>()
 
-private val ids = mutableListOf<String>()
-private lateinit var listView: ListView
+private  val ids = mutableListOf<String>()
+
+private lateinit var  listView: ListView
+
 private lateinit var adapter: ArrayAdapter<String>
-class TelaLista : AppCompatActivity() {
 
-
+class TelaListaSet : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_tela_lista)
-
-        listView = findViewById(R.id.listViewFuncionarios)
+        setContentView(R.layout.activity_tela_lista_set)
+        listView = findViewById(R.id.listViewSetores)
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, nomes)
         listView.adapter = adapter
         carregarNomes()
-        listView.setOnItemLongClickListener { _, _, pos, _ ->
+        listView.setOnItemLongClickListener{ _,_,pos,_ ->
             confirmarExclusao(pos)
             true
         }
-        listView.setOnItemClickListener { _, _, pos, _ ->
-            //carregarInfos() // Load all user data
-            exibirOpcoesDialog(pos) // Display all info for the selected user
+        listView.setOnItemClickListener{_,_,pos,_ ->
+            exibirOpcoesDialog(pos)
         }
-
     }
 
-    private fun carregarInfos() {
-        db.collection("funcionarios").get()
+    private fun carregarInfos(){
+        db.collection("setores").get()
             .addOnSuccessListener { result ->
-                infosgerais.clear()
+                infogerais.clear()
                 for (doc in result) {
                     val nome = doc.getString("nome") ?: "N/A"
-                    val email = doc.getString("email") ?: "N/A"
-                    val cargo = doc.getString("cargo") ?: "N/A"
+                    val sigla = doc.getString("sigla") ?: "N/A"
+                    val descricao = doc.getString("desc") ?: "N/A"
                     val infoCompleta = """
                         Nome: $nome
-                        Email: $email
-                        Cargo: $cargo
+                        Sigla: $sigla
+                        Descrição: $descricao
                     """.trimIndent()
-                    infosgerais.add(infoCompleta)
+                    infogerais.add(infoCompleta)
                 }
-
             }
+
     }
 
     private fun carregarNomes() {
-        db.collection("funcionarios").get()
+        db.collection("setores").get()
             .addOnSuccessListener { result ->
                 nomes.clear(); ids.clear()
                 for (doc in result) {
@@ -102,7 +101,7 @@ class TelaLista : AppCompatActivity() {
 
     private fun excluir(pos: Int) {
         val idDoc = ids[pos]
-        db.collection("funcionarios").document(idDoc).delete()
+        db.collection("setores").document(idDoc).delete()
             .addOnSuccessListener {
                 nomes.removeAt(pos); ids.removeAt(pos)
                 adapter.notifyDataSetChanged()
@@ -114,8 +113,7 @@ class TelaLista : AppCompatActivity() {
             }
     }
 
-
-    private fun TelaLista.exibirOpcoesDialog(pos: Int) {
+    private fun TelaListaSet.exibirOpcoesDialog(pos: Int) {
         val options = arrayOf("Ver Detalhes", "Alterar")
         AlertDialog.Builder(this)
             .setTitle("Escolha uma ação")
@@ -123,72 +121,72 @@ class TelaLista : AppCompatActivity() {
                 when (op) {
                     0 -> {
                         carregarInfos()
-                        exibirInfosUsuario(pos)
+                        exibirInfosSetores(pos)
                     }
 
-                    1 -> alterarFuncionario(pos)
+                    1 -> alterarSetor(pos)
                 }
             }
             .show()
     }
 
-    private fun TelaLista.exibirInfosUsuario(pos: Int) {
-        if (pos < infosgerais.size) {
-            val info = infosgerais[pos]
+    private fun TelaListaSet.exibirInfosSetores(pos: Int){
+        if (pos < infogerais.size){
+            val info = infogerais[pos]
             AlertDialog.Builder(this)
-                .setTitle("Detalhes do Funcionário")
+                .setTitle("Informações do Setor")
                 .setMessage(info)
                 .setPositiveButton("Fechar", null)
                 .show()
         }
     }
 
-    private fun TelaLista.alterarFuncionario(pos: Int) {
+    private fun TelaListaSet.alterarSetor(pos: Int) {
         val idDoc = ids[pos]
-        db.collection("funcionarios").document(idDoc).get().addOnSuccessListener { document ->
+        db.collection("setores").document(idDoc).get().addOnSuccessListener { document ->
             if (document != null) {
-                val nomeAntigo = document.getString("nome") ?: ""
-                val emailAntigo = document.getString("email") ?: ""
-                val cargoAntigo = document.getString("cargo") ?: ""
+                val nomeAnt = document.getString("nome") ?: "N/A"
+                val siglaAnt = document.getString("sigla") ?: "N/A"
+                val descricaoAnt = document.getString("desc") ?: "N/A"
 
-                val dialogView = layoutInflater.inflate(R.layout.dialog_edit_funcionario, null)
-                val editName = dialogView.findViewById<EditText>(R.id.etNome)
-                val editEmail = dialogView.findViewById<EditText>(R.id.etEmail)
-                val editCargo = dialogView.findViewById<EditText>(R.id.etCargo)
+                val dialogView = layoutInflater.inflate(R.layout.dialog_edit_setor, null)
+                val editNome = dialogView.findViewById<EditText>(R.id.etNomeSetor)
+                val editSigla = dialogView.findViewById<EditText>(R.id.etSiglaSet)
+                val editDescricao = dialogView.findViewById<EditText>(R.id.etDesc)
 
-                editName.setText(nomeAntigo)
-                editEmail.setText(emailAntigo)
-                editCargo.setText(cargoAntigo)
+                editNome.setText(nomeAnt)
+                editSigla.setText(siglaAnt)
+                editDescricao.setText(descricaoAnt)
 
                 AlertDialog.Builder(this)
-                    .setTitle("Alterar Dados")
+                    .setTitle("Editar Setor")
                     .setView(dialogView)
                     .setPositiveButton("Salvar") { _, _ ->
-                        val novoNome = editName.text.toString()
-                        val novoEmail = editEmail.text.toString()
-                        val novoCargo = editCargo.text.toString()
+                        val novoNome = editNome.text.toString()
+                        val novaSigla = editSigla.text.toString()
+                        val novaDescricao = editDescricao.text.toString()
 
-                        val updates = mapOf(
+                        val update = mapOf(
                             "nome" to novoNome,
-                            "email" to novoEmail,
-                            "cargo" to novoCargo
+                            "sigla" to novaSigla,
+                            "desc" to novaDescricao
                         )
 
-                        db.collection("funcionarios").document(idDoc).update(updates)
+                        db.collection("setores").document(idDoc).update(update)
                             .addOnSuccessListener {
                                 nomes[pos] = novoNome
                                 adapter.notifyDataSetChanged()
-                                carregarInfos() // Recarrega os detalhes
+                                carregarInfos()
                                 Toast.makeText(
                                     this,
-                                    "Dados alterados com sucesso",
+                                    "Setor editado com sucesso",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
                             .addOnFailureListener { e ->
                                 Toast.makeText(
                                     this,
-                                    "Erro ao alterar dados: ${e.message}",
+                                    "Erro ao editar setor: ${e.message}",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -196,14 +194,10 @@ class TelaLista : AppCompatActivity() {
                     .setNegativeButton("Cancelar", null)
                     .show()
             } else {
-                Toast.makeText(this, "Funcionário não encontrado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Setor não encontrado", Toast.LENGTH_SHORT).show()
             }
         }.addOnFailureListener { e ->
-            Toast.makeText(
-                this,
-                "Erro ao buscar dados do funcionário: ${e.message}",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(this, "Erro ao buscar setor: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 }

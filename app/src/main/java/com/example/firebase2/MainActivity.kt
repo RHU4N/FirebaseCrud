@@ -24,6 +24,11 @@ class MainActivity : AppCompatActivity() {
         val edtEmail = findViewById<EditText>(R.id.edtEmail)
         val edtCargo = findViewById<EditText>(R.id.edtCargo)
         val btnCad = findViewById<Button>(R.id.btnCadastrar)
+        val btnTrocar = findViewById<Button>(R.id.btnSetores)
+
+        btnTrocar.setOnClickListener {
+            startActivity(Intent(this, CadSetor::class.java))
+        }
 
         val  btnAbrirLista = findViewById<Button>(R.id.btnAbrirLista)
         btnAbrirLista.setOnClickListener {
